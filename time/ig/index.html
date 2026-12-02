@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>time 상품 목록</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f6f4;color:#222;font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:hidden}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 12px}
+h2{font-size:15px;color:#666;margin:28px 0 10px}
+.notice{font-size:13px;color:#555;background:#fff;border:1px solid #e4e4e0;border-radius:10px;padding:10px 12px;margin:0 0 16px}
+.search{display:block;width:100%;font-size:16px;padding:12px;border:1px solid #cfcfca;border-radius:10px;margin:0 0 16px;background:#fff}
+.card{background:#fff;border:1px solid #e4e4e0;border-radius:14px;overflow:hidden;margin:0 0 14px}
+.card.latest{border:2px solid #222}
+.card img{display:block;width:100%;height:auto;background:#eee}
+.body{padding:12px 14px 16px}
+.num{font-size:13px;font-weight:700;color:#666;margin:0 0 4px}
+.name{font-size:17px;font-weight:700;margin:0 0 4px;word-break:keep-all}
+.opt{font-size:14px;color:#666;margin:0 0 12px}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;padding:14px 12px;border-radius:10px;background:#222;color:#fff}
+.btn.off{background:#ddd;color:#777}
+.empty{color:#777;text-align:center;padding:30px 0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>time</h1>
+<p class="notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<input class="search" id="q" type="search" inputmode="text" placeholder="영상 번호로 찾기 (예: T001)" aria-label="영상 번호 검색">
+<h2>최신 카드</h2>
+<article class="card latest" data-id="T001"><img src="../img/T001.jpg" alt="비룸라벨 8포켓 가방속정리 이너백 파우치 백인백" loading="lazy"><div class="body"><p class="num">T001</p><p class="name">비룸라벨 8포켓 가방속정리 이너백 파우치 백인백</p><a class="btn" href="https://link.coupang.com/a/i8ONXk0awm" rel="sponsored nofollow noopener">쿠팡에서 이 상품 보기</a></div></article>
+
+<p class="empty hidden" id="none">해당 번호의 상품이 없어요.</p>
+</main>
+<script>
+(function(){
+var q=document.getElementById("q"),none=document.getElementById("none");
+var cards=document.querySelectorAll(".card");
+q.addEventListener("input",function(){
+var v=q.value.trim().toUpperCase(),shown=0;
+for(var i=0;i<cards.length;i++){
+var id=cards[i].getAttribute("data-id"),ok=true;
+if(v){
+if(/^\d+$/.test(v)){ok=parseInt(id.slice(1),10)===parseInt(v,10);}
+else{ok=id.indexOf(v)===0;}
+}
+cards[i].classList.toggle("hidden",!ok);
+if(ok)shown++;
+}
+none.classList.toggle("hidden",shown>0||cards.length===0);
+});
+})();
+</script>
+</body>
+</html>
