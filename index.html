@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>gooditem</title>
+<style>
+:root{
+  --bg:#fafaf7;      /* 바탕: 종이색 */
+  --ink:#1a1a1a;     /* 글자 */
+  --muted:#6b6b66;   /* 흐린 글자 */
+  --line:#e6e5e0;    /* 가는 구분선 */
+  --skel:#efeee9;    /* 사진 자리(스켈레톤) */
+  --accent:#d9480f;  /* 포인트 색 하나 */
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+.wrap{max-width:520px;margin:0 auto}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 16px 0}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
+.count{font-size:13px;color:var(--muted)}
+.search{display:block;width:100%;font:inherit;font-size:16px;padding:10px 0;border:0;border-bottom:1.5px solid var(--ink);background:transparent;outline:none;color:var(--ink)}
+.search::placeholder{color:var(--muted)}
+.search:focus{border-bottom-color:var(--accent)}
+nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;font:inherit;font-size:15px;font-weight:700;color:var(--muted);background:none;border:0;padding:10px 0 9px;border-bottom:2px solid transparent;cursor:pointer}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.notice{font-size:12px;color:var(--muted);margin:0;padding:10px 16px;border-bottom:1px solid var(--line)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;padding:16px 16px 48px}
+.tile{display:block;color:inherit;text-decoration:none;min-width:0}
+.ph{display:block;aspect-ratio:1/1;background:var(--skel);overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.num{display:flex;align-items:baseline;gap:6px;font-size:18px;font-weight:800;letter-spacing:-.01em;margin:8px 0 2px}
+.num em{font-style:normal;font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:var(--muted);word-break:keep-all;margin:0}
+.go{display:block;font-size:13px;font-weight:700;margin-top:6px}
+.tile:active .go,.tile:hover .go{color:var(--accent)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.off .ph{opacity:.4}
+.off .go{color:var(--muted);font-weight:400}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+.empty a{color:var(--ink);font-weight:700}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><h1>gooditem</h1><span class="count" id="count"></span></div>
+<input class="search" id="q" type="search" inputmode="text" autocomplete="off" placeholder="영상 속 번호로 찾기 (예: G001)" aria-label="영상 번호로 찾기">
+<nav role="tablist" aria-label="카테고리"><button type="button" role="tab" data-c="all">전체</button><button type="button" role="tab" data-c="goods">취향잡화</button></nav>
+</header>
+<p class="notice">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+<main id="list">
+<a class="tile" data-id="G001" data-c="goods" href="https://link.coupang.com/a/jcFTvkcgjk" rel="sponsored nofollow noopener"><span class="ph"><img src="img/G001.jpg" alt="팍클리 데스크오브제 액체자석 자성유체 관찰 세트, 1개, 혼합색상" loading="lazy"></span><span class="num">G001<em>NEW</em></span><span class="name">팍클리 데스크오브제 액체자석 자성유체 관찰 세트, 1개, 혼합색상</span><span class="go">쿠팡에서 이 상품 보기</span></a>
+<p class="empty hidden" id="none">그 번호의 상품이 없어요. 번호를 다시 확인해 주세요.<br><a href="#" id="reset">최신 상품 보기</a></p>
+</main>
+</div>
+<script>
+(function(){
+var q=document.getElementById("q"),none=document.getElementById("none"),count=document.getElementById("count");
+var tiles=document.querySelectorAll(".tile"),tabs=document.querySelectorAll("nav button");
+var cat=(new URLSearchParams(location.search).get("c"))||"all";
+if(!document.querySelector('nav button[data-c="'+cat+'"]'))cat="all";
+function match(id,v){
+if(!v)return true;
+if(/^\d+$/.test(v))return parseInt(id.slice(1),10)===parseInt(v,10);
+return id.indexOf(v)===0;
+}
+function draw(){
+var v=q.value.trim().toUpperCase(),shown=0;
+var sel=v?"all":cat;
+for(var i=0;i<tabs.length;i++)tabs[i].setAttribute("aria-selected",tabs[i].getAttribute("data-c")===sel?"true":"false");
+for(var j=0;j<tiles.length;j++){
+var t=tiles[j],ok=match(t.getAttribute("data-id"),v)&&(v||cat==="all"||t.getAttribute("data-c")===cat);
+t.classList.toggle("hidden",!ok);
+if(ok)shown++;
+}
+none.classList.toggle("hidden",shown>0||tiles.length===0);
+count.textContent=tiles.length?shown+"개":"";
+}
+q.addEventListener("input",draw);
+for(var k=0;k<tabs.length;k++)tabs[k].addEventListener("click",function(){cat=this.getAttribute("data-c");q.value="";draw();});
+document.getElementById("reset").addEventListener("click",function(e){e.preventDefault();q.value="";cat="all";draw();});
+draw();
+})();
+</script>
+</body>
+</html>
